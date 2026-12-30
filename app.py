@@ -234,11 +234,11 @@ st.markdown("""
         margin-bottom: 10px;
     }
 </style>
-""", unsafe_allow_index=True)
+""", unsafe_allow_html=True)
 
 # --- HEADER ---
-st.markdown("<h1 class='main-title'>🍵 Журнал запаривания чая — Физруки 2027</h1>", unsafe_allow_index=True)
-st.markdown("<p class='subtitle'>Интерактивное приложение для дежурств, голосования и оценки качества заварки</p>", unsafe_allow_index=True)
+st.markdown("<h1 class='main-title'>🍵 Журнал запаривания чая — Физруки 2027</h1>", unsafe_allow_html=True)
+st.markdown("<p class='subtitle'>Интерактивное приложение для дежурств, голосования и оценки качества заварки</p>", unsafe_allow_html=True)
 
 # --- SIDEBAR NAV ---
 st.sidebar.image("https://cdn-icons-png.flaticon.com/512/924/924514.png", width=100)
@@ -286,7 +286,7 @@ if page == "🏠 Главный экран":
                     <h3 style='color: #C62828;'>{status}</h3>
                     <p style='font-size: 1.2rem;'>Сегодня дежурств нет! Заслуженный отдых.</p>
                 </div>
-                """, unsafe_allow_index=True)
+                """, unsafe_allow_html=True)
             else:
                 # Working day
                 status_label = "✅ ЧАЙ ЗАВАРЕН!" if is_done else "⏳ ЧАЙ ЕЩЕ НЕ ЗАВАРЕН"
@@ -299,7 +299,7 @@ if page == "🏠 Главный экран":
                     <h4 style='color: {status_color}; font-weight: bold;'>{status_label}</h4>
                     {f"<p style='color: gray; font-style: italic;'>Отметка поставлена в: {done_time}</p>" if is_done else ""}
                 </div>
-                """, unsafe_allow_index=True)
+                """, unsafe_allow_html=True)
                 
                 if not is_done:
                     if st.button("🍵 ОТМЕТИТЬ: Чай успешно заварен!", type="primary", use_container_width=True):
@@ -403,7 +403,7 @@ elif page == "⭐ Голосование и Рейтинг":
             score = st.slider("Оцените вкус чая (звёзды):", 1, 5, 5)
             comment = st.text_area("Ваш отзыв (например: 'Пуэр взбодрил перед уроком!' или 'Немного остыл'):")
             
-            submitted = st.form_submit_match = st.form_submit_button("🔥 Проголосовать (Оставить отзыв)", type="primary")
+            submitted = st.form_submit_button("🔥 Проголосовать (Оставить отзыв)", type="primary")
             if submitted:
                 if voter.strip() == "":
                     voter = "Анонимный физрук"
@@ -440,7 +440,7 @@ elif page == "⭐ Голосование и Рейтинг":
                     <h2 style='color: #2E5B1C; margin: 10px 0;'>⭐ {leader['avg_score']:.2f} / 5</h2>
                     <p style='color: gray; margin: 0;'>Всего голосов: {leader['vote_count']}</p>
                 </div>
-                """, unsafe_allow_index=True)
+                """, unsafe_allow_html=True)
     else:
         st.write("Голосов пока нет. Будьте первым, кто проголосует!")
         
